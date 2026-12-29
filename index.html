@@ -56,6 +56,25 @@
         
         .locked-node { opacity: 0.5; cursor: not-allowed; filter: grayscale(100%); }
     </style>
+    <style>
+        :is(a[href],button,input,textarea,select,summary,[tabindex],[role="button"]):focus-visible {
+            outline: 3px solid #0e7490 !important;
+            outline-offset: 3px;
+            box-shadow: 0 0 0 3px #fff !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        @supports (height: 100dvh) {
+            .h-screen { height: 100dvh; }
+            .min-h-screen { min-height: 100dvh; }
+        }
+    </style>
 </head>
 <body class="flex flex-col h-screen overflow-hidden">
     <div class="matrix-overlay"></div>
@@ -163,8 +182,8 @@
 
                 <!-- Tabs -->
                 <div class="flex mb-6 border-b border-slate-700 overflow-x-auto">
-                    <button class="tab-btn active px-6 py-3 font-semibold transition whitespace-nowrap" onclick="switchTab(1, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
-                    <button class="tab-btn px-6 py-3 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(1, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
+                    <button class="tab-btn active px-6 py-3 font-semibold transition whitespace-nowrap" onclick="switchTab(this, 1, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
+                    <button class="tab-btn px-6 py-3 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(this, 1, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
                 </div>
 
                 <!-- Teoría 1 -->
@@ -319,8 +338,8 @@
                 </div>
 
                 <div class="flex mb-6 border-b border-slate-700 overflow-x-auto">
-                    <button class="tab-btn active px-6 py-3 font-semibold transition whitespace-nowrap" onclick="switchTab(2, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
-                    <button class="tab-btn px-6 py-3 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(2, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
+                    <button class="tab-btn active px-6 py-3 font-semibold transition whitespace-nowrap" onclick="switchTab(this, 2, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
+                    <button class="tab-btn px-6 py-3 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(this, 2, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
                 </div>
 
                 <!-- Teoría 2 -->
@@ -417,8 +436,8 @@
                 </div>
 
                 <div class="flex mb-6 border-b border-slate-700 overflow-x-auto">
-                    <button class="tab-btn active px-6 py-3 font-semibold transition whitespace-nowrap" onclick="switchTab(3, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
-                    <button class="tab-btn px-6 py-3 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(3, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
+                    <button class="tab-btn active px-6 py-3 font-semibold transition whitespace-nowrap" onclick="switchTab(this, 3, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
+                    <button class="tab-btn px-6 py-3 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(this, 3, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
                 </div>
 
                 <!-- Teoría 3 -->
@@ -471,10 +490,10 @@
 
                     <div class="bg-slate-800 text-slate-200 p-8 md:p-10 rounded-xl text-lg leading-loose shadow-inner border border-slate-600 mt-8 font-serif">
                         <p class="text-justify indent-8">
-                            El joven <span class="interactive-word" data-type="para" onclick="toggleWord(this)">quinceañero</span> caminaba despacio mirando al viejo <span class="interactive-word" data-type="para" onclick="toggleWord(this)">picapedrero</span> trabajar bajo un sol abrasador. Muchos en aquel pueblo decían que era un hombre completamente <span class="interactive-word" data-type="para" onclick="toggleWord(this)">desalmado</span>, solitario y huraño, que prefería la <span class="interactive-word" data-type="deriv" onclick="toggleWord(this)">oscuridad</span>.
+                            El joven <button type="button" aria-pressed="false" class="interactive-word" data-type="para" onclick="toggleWord(this)">quinceañero</button> caminaba despacio mirando al viejo <button type="button" aria-pressed="false" class="interactive-word" data-type="para" onclick="toggleWord(this)">picapedrero</button> trabajar bajo un sol abrasador. Muchos en aquel pueblo decían que era un hombre completamente <button type="button" aria-pressed="false" class="interactive-word" data-type="para" onclick="toggleWord(this)">desalmado</button>, solitario y huraño, que prefería la <button type="button" aria-pressed="false" class="interactive-word" data-type="deriv" onclick="toggleWord(this)">oscuridad</button>.
                         </p>
                         <p class="text-justify indent-8 mt-4">
-                            Sin embargo, un día el anciano decidió <span class="interactive-word" data-type="para" onclick="toggleWord(this)">aterrizar</span> sus sueños y le construyó un juguete de madera. Al ver al niño <span class="interactive-word" data-type="para" onclick="toggleWord(this)">enrojecer</span> de alegría, sonrió. Su esfuerzo era <span class="interactive-word" data-type="deriv" onclick="toggleWord(this)">incansable</span> y su trabajo <span class="interactive-word" data-type="deriv" onclick="toggleWord(this)">internacional</span>. Aunque la vida le resultaba a veces <span class="interactive-word" data-type="comp" onclick="toggleWord(this)">agridulce</span>, tenía un gran corazón.
+                            Sin embargo, un día el anciano decidió <button type="button" aria-pressed="false" class="interactive-word" data-type="para" onclick="toggleWord(this)">aterrizar</button> sus sueños y le construyó un juguete de madera. Al ver al niño <button type="button" aria-pressed="false" class="interactive-word" data-type="para" onclick="toggleWord(this)">enrojecer</button> de alegría, sonrió. Su esfuerzo era <button type="button" aria-pressed="false" class="interactive-word" data-type="deriv" onclick="toggleWord(this)">incansable</button> y su trabajo <button type="button" aria-pressed="false" class="interactive-word" data-type="deriv" onclick="toggleWord(this)">internacional</button>. Aunque la vida le resultaba a veces <button type="button" aria-pressed="false" class="interactive-word" data-type="comp" onclick="toggleWord(this)">agridulce</button>, tenía un gran corazón.
                         </p>
                     </div>
 
@@ -493,8 +512,8 @@
                 </div>
 
                 <div class="flex mb-6 border-b border-slate-700 overflow-x-auto">
-                    <button class="tab-btn active px-6 py-2 font-semibold transition whitespace-nowrap" onclick="switchTab(4, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
-                    <button class="tab-btn px-6 py-2 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(4, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
+                    <button class="tab-btn active px-6 py-2 font-semibold transition whitespace-nowrap" onclick="switchTab(this, 4, 'teoria')"><i class="fa-solid fa-book-open mr-2"></i>Base de Datos Teórica</button>
+                    <button class="tab-btn px-6 py-2 font-semibold transition text-slate-400 whitespace-nowrap" onclick="switchTab(this, 4, 'reto')"><i class="fa-solid fa-terminal mr-2 text-amber-400"></i>Terminal de Hackeo</button>
                 </div>
 
                 <!-- Teoría 4 -->
@@ -659,21 +678,29 @@
         }
 
         // Navigation
+        let avance;
+        function programarAvance(id, espera) {
+            clearTimeout(avance);
+            avance = setTimeout(() => switchNode(id), espera);
+        }
+
         function switchNode(nodeId) {
             if (!unlockedNodes.includes(nodeId)) {
                 alert("NODO BLOQUEADO. Supera el nodo anterior para obtener los permisos de acceso.");
                 return;
             }
+            clearTimeout(avance);
             document.querySelectorAll('.module-content').forEach(el => el.classList.remove('active'));
             document.getElementById(`node-${nodeId}`).classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // Tabs
-        function switchTab(nodeId, tabName) {
+        function switchTab(tab, nodeId, tabName) {
+            clearTimeout(avance);
             const tabs = document.querySelectorAll(`#node-${nodeId} .tab-btn`);
             tabs.forEach(btn => btn.classList.remove('active', 'border-emerald-500', 'text-emerald-400'));
-            event.currentTarget.classList.add('active', 'border-emerald-500', 'text-emerald-400');
+            tab.classList.add('active', 'border-emerald-500', 'text-emerald-400');
 
             document.getElementById(`tab-${nodeId}-teoria`).classList.add('hidden');
             document.getElementById(`tab-${nodeId}-reto`).classList.add('hidden');
@@ -683,6 +710,7 @@
 
         // Check Node 1 (Monemas)
         function checkNode1() {
+            clearTimeout(avance);
             // DESENTERRADO
             const p1 = document.getElementById('m1-p1').value;
             const p2 = document.getElementById('m1-p2').value;
@@ -708,11 +736,11 @@
 
             if (errors.length === 0) {
                 fb.classList.add('bg-emerald-900/50', 'text-emerald-400', 'border-emerald-500');
-                fb.innerHTML = "> DOBLE SEGMENTACIÓN CORRECTA. Palabras: des-en-terr-a-d-o | in-mort-al-idad. <br>> Código extraído: <strong class='text-xl text-white'>R</strong> (Raíz).<br>> Nodo 2 Desbloqueado en red lateral.";
+                fb.innerHTML = "> DOBLE SEGMENTACIÓN CORRECTA. Palabras: des-en-terr-ado | in-mort-al-idad. <br>> Código extraído: <strong class='text-xl text-white'>R</strong> (Raíz).<br>> Nodo 2 Desbloqueado en red lateral.";
                 obtainedCodes[0] = 'R';
                 updateMasterCode();
                 unlockNode(2);
-                setTimeout(() => switchNode(2), 3500);
+                programarAvance(2, 3500);
             } else {
                 fb.classList.add('bg-red-900/50', 'text-red-400', 'border-red-500');
                 fb.innerHTML = "> ERROR DE SEGMENTACIÓN. <br>" + errors.join("<br>") + "<br>Recuerda: 'desenterrado' tiene dos prefijos y 'inmortalidad' tiene dos sufijos derivativos (-al-idad).";
@@ -721,6 +749,7 @@
 
         // Check Node 2 (Formacion)
         function checkNode2() {
+            clearTimeout(avance);
             const w1 = document.getElementById('w2-1').value; // Abrelatas (compuesta)
             const w2 = document.getElementById('w2-2').value; // Prehistoria (derivada)
             const w3 = document.getElementById('w2-3').value; // Sordomudo (compuesta)
@@ -742,7 +771,7 @@
                 obtainedCodes[1] = 'C';
                 updateMasterCode();
                 unlockNode(3);
-                setTimeout(() => switchNode(3), 4000);
+                programarAvance(3, 4000);
             } else {
                 fb.classList.add('bg-red-900/50', 'text-red-400', 'border-red-500');
                 fb.innerHTML = "> ERROR EN LA BASE DE DATOS. <br>Recuerda: Si solo hay un lexema + morfemas flexivos (chicos, gatos) es Simple. Si hay prefijos (pre-) o sufijos (-ería) es Derivada. Si hay dos palabras juntas (abre+latas, sordo+mudo) es Compuesta.";
@@ -763,10 +792,12 @@
                 element.classList.add('selected');
                 selectedWords.push(element);
             }
+            document.querySelectorAll('.interactive-word').forEach(word => word.setAttribute('aria-pressed', String(word.classList.contains('selected'))));
             document.getElementById('word-count').innerText = selectedWords.length;
         }
 
         function checkNode3() {
+            clearTimeout(avance);
             const fb = document.getElementById('r3-feedback');
             fb.classList.remove('hidden', 'bg-emerald-900/50', 'text-emerald-400', 'border-emerald-500', 'bg-red-900/50', 'text-red-400', 'border-red-500');
 
@@ -787,7 +818,7 @@
                 obtainedCodes[2] = 'P';
                 updateMasterCode();
                 unlockNode(4);
-                setTimeout(() => switchNode(4), 4500);
+                programarAvance(4, 4500);
             } else {
                 fb.classList.add('bg-red-900/50', 'text-red-400', 'border-red-500');
                 fb.innerHTML = "> ERROR: Falso positivo en el rastreo. <br>Has seleccionado palabras derivadas o compuestas. Recuerda: Si quitas prefijo o sufijo y la palabra resultante NO existe, es parasintética (ej: a-terr-izar -> *terrizar no existe). Palabras como in-cansable (cansable sí existe) son derivadas.";
@@ -796,6 +827,7 @@
 
         // Check Node 4 (Reduccion)
         function checkNode4() {
+            clearTimeout(avance);
             const w1 = document.getElementById('w4-1').value; // UNESCO: acronimo
             const w2 = document.getElementById('w4-2').value; // DNI: sigla
             const w3 = document.getElementById('w4-3').value; // FINDE: acortamiento
@@ -816,7 +848,7 @@
                 obtainedCodes[3] = 'A';
                 updateMasterCode();
                 unlockNode(5);
-                setTimeout(() => switchNode(5), 4000);
+                programarAvance(5, 4000);
             } else {
                 fb.classList.add('bg-red-900/50', 'text-red-400', 'border-red-500');
                 fb.innerHTML = "> ERROR: Asignación incorrecta. <br>Recuerda que UNESCO se lee como una palabra (acrónimo) y DNI se deletrea (sigla pura).";
@@ -826,6 +858,7 @@
         // Final Terminal Inputs
         const finalInputs = document.querySelectorAll('#final-code-inputs input');
         finalInputs.forEach((input, index) => {
+            input.setAttribute('aria-label', 'Letra ' + (index + 1) + ' del código final');
             input.addEventListener('input', function() {
                 this.value = this.value.toUpperCase();
                 if (this.value.length === 1 && index < finalInputs.length - 1) {
@@ -833,7 +866,9 @@
                 }
             });
             input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.repeat && !input.disabled) checkFinalCode();
                 if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                    e.preventDefault();
                     finalInputs[index - 1].focus();
                 }
             });
